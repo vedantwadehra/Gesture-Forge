@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#171916" />
+    <meta name="description" content="Gesture Forge is a real-time, browser-based hand shape detector." />
+    <title>Gesture Forge - Real-time vision lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="rail" aria-label="Gesture Forge navigation">
+        <div class="brand-lockup">
+          <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div>
+            <div class="brand-name">GESTURE<br />FORGE</div>
+            <div class="brand-version">VISION LAB / 01</div>
+          </div>
+        </div>
+
+        <div class="rail-rule"></div>
+
+        <div class="live-badge" id="rail-status">
+          <span class="status-dot"></span>
+          <span>CAMERA OFF</span>
+        </div>
+
+        <nav class="mode-nav" aria-label="Modes">
+          <div class="nav-label">MODE</div>
+          <button class="mode-item is-active" type="button" aria-current="page">
+            <span class="mode-index">01</span>
+            <span>Shape map</span>
+            <span class="mode-arrow">-></span>
+          </button>
+          <button class="mode-item" type="button" disabled>
+            <span class="mode-index">02</span>
+            <span>Motion trace</span>
+            <span class="mode-soon">SOON</span>
+          </button>
+        </nav>
+
+        <div class="rail-bottom">
+          <div class="privacy-lockup"><span class="lock-icon">[ ]</span><span>PROCESSED ON<br />THIS DEVICE</span></div>
+          <p class="rail-note">Your camera feed stays in this browser. Nothing is uploaded.</p>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <div class="eyebrow">REAL-TIME VISION LAB</div>
+            <h1>Make a shape.<br /><em>See it register.</em></h1>
+          </div>
+          <div class="topbar-meta">
+            <div class="meta-row"><span class="meta-label">SESSION</span><span class="meta-value" id="session-id">GF-8A21</span></div>
+            <div class="meta-row"><span class="meta-label">LOCAL TIME</span><span class="meta-value" id="local-time">--:--:--</span></div>
+          </div>
+        </header>
+
+        <section class="lab-grid">
+          <div class="stage-column">
+            <div class="stage-head">
+              <div class="stage-title"><span class="stage-kicker">INPUT / 01</span><span class="stage-name">LIVE CAMERA</span></div>
+              <div class="stage-tools"><span class="tool-key">[F]</span><span>FLIP</span><span class="stage-divider"></span><span class="tool-key">[L]</span><span>LANDMARKS</span></div>
+            </div>
+
+            <div class="camera-stage" id="camera-stage">
+              <video id="camera" autoplay playsinline muted aria-label="Live camera feed"></video>
+              <canvas id="overlay" aria-hidden="true"></canvas>
+              <div class="stage-grid" aria-hidden="true"></div>
+              <div class="crosshair" aria-hidden="true"><span></span><span></span></div>
+              <div class="corner corner-tl"></div><div class="corner corner-tr"></div><div class="corner corner-bl"></div><div class="corner corner-br"></div>
+              <div class="scan-line" aria-hidden="true"></div>
+
+              <div class="stage-state" id="stage-state">
+                <div class="state-orbit"><div class="state-orbit-dot"></div><div class="state-hand-icon">+</div></div>
+                <div class="state-title" id="state-title">ALLOW CAMERA ACCESS</div>
+                <p id="state-copy">We will map your hand shapes in real time. Video is processed locally.</p>
+                <button class="button button-primary state-action" id="state-action" type="button">START CAMERA <span>-></span></button>
+              </div>
+
+              <div class="stage-live-label"><span class="status-dot"></span><span id="stage-live-text">STANDBY</span></div>
+              <div class="stage-readout"><span id="stage-resolution">1280 x 720</span><span class="readout-divider"></span><span id="stage-fps">0 FPS</span></div>
+            </div>
+
+            <div class="command-strip">
+              <button class="button button-primary" id="toggle-camera" type="button"><span class="button-dot"></span><span id="toggle-camera-label">START CAMERA</span></button>
+              <button class="button button-secondary" id="flip-camera" type="button"><span class="button-icon">[]</span> FLIP <span class="shortcut">F</span></button>
+              <button class="button button-secondary" id="toggle-landmarks" type="button"><span class="button-icon">+</span> LANDMARKS <span class="shortcut">L</span></button>
+              <button class="button button-secondary button-capture" id="capture" type="button"><span class="button-icon">o</span> CAPTURE</button>
+            </div>
+          </div>
+
+          <aside class="analytics-column" aria-label="Gesture analytics">
+            <div class="analytics-card result-card" aria-live="polite">
+              <div class="card-label">CURRENT SHAPE <span class="live-pulse"></span></div>
+              <div class="shape-display" id="shape-display">NO SIGNAL</div>
+              <div class="shape-subline"><span id="shape-description">Start the camera to begin mapping</span><span class="shape-icon" id="shape-icon">+</span></div>
+              <div class="confidence-row"><div class="confidence-label">CONFIDENCE</div><div class="confidence-value" id="confidence-value">0.0%</div></div>
+              <div class="confidence-track"><div class="confidence-fill" id="confidence-fill"></div></div>
+            </div>
+
+            <div class="metrics-grid">
+              <div class="analytics-card metric-card"><div class="card-label">LANDMARKS</div><div class="metric-value" id="landmark-count">0<span>/21</span></div><div class="metric-foot">HAND POINTS</div></div>
+              <div class="analytics-card metric-card"><div class="card-label">FRAME RATE</div><div class="metric-value" id="fps-value">0<span> FPS</span></div><div class="metric-foot">LIVE SAMPLE</div></div>
+            </div>
+
+            <div class="analytics-card history-card">
+              <div class="card-label">SHAPE HISTORY <span class="history-count" id="history-count">0 / 8</span></div>
+              <div class="history-list" id="history-list"><div class="history-empty">No shapes registered yet.</div></div>
+            </div>
+
+            <div class="tip-card"><span class="tip-number">TIP / 01</span><p>Hold your hand inside the frame. Keep your fingers separated for the clearest read.</p><div class="gesture-key" aria-label="Recognized gestures"><span>🤟 ILY</span><span>🖕 MIDDLE</span><span>🤙 SHAKA</span><span>👌 OK</span><span>👎 DOWN</span><span>🤞 CROSS</span></div></div>
+          </aside>
+        </section>
+
+        <footer class="workspace-footer"><span>GESTURE FORGE <span class="footer-dot">*</span> HAND SHAPE CLASSIFIER</span><span>SPACE TO TOGGLE CAMERA</span><span>MODEL: MEDIAPIPE HAND LANDMARKER</span></footer>
+      </main>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
