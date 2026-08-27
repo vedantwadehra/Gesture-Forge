@@ -26,6 +26,7 @@
   "build": {
     "appId": "com.gestureforge.app",
     "productName": "Gesture Forge",
+    "artifactName": "Gesture-Forge-${version}-${os}-${arch}.${ext}",
     "directories": {
       "output": "release"
     },
@@ -49,8 +50,7 @@
       "target": [
         { "target": "nsis", "arch": ["x64", "arm64"] },
         { "target": "portable", "arch": ["x64"] }
-      ],
-      "artifactName": "Gesture-Forge-${version}-${os}-${arch}.${ext}"
+      ]
     },
     "nsis": {
       "oneClick": false,
