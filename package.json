@@ -1,6 +1,6 @@
 {
   "name": "gesture-forge",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Real-time local hand gesture detection for macOS, Windows, and the browser.",
   "author": "Gesture Forge",
   "private": true,
