@@ -1,8 +1,49 @@
 # Gesture Forge
 
-Gesture Forge is a real-time hand gesture instrument. It uses MediaPipe Hand Landmarker to recognize hand shapes locally on your device, with no camera frames uploaded.
+Gesture Forge is a local-first, real-time hand gesture instrument. It uses your camera and MediaPipe Hand Landmarker to recognize hand shapes on-device, with no camera frames uploaded or stored.
+
+## Website
+
+Visit the landing page: [gesture-forge-iota.vercel.app](https://gesture-forge-iota.vercel.app/)
+
+The site includes a product overview, demo recording, browser launch link, and the latest Windows and macOS release links.
 
 Recognized gestures include open palm, fist, peace, point, thumbs up, ILY 🤟, middle finger 🖕, shaka 🤙, OK 👌, thumbs down 👎, and crossed fingers 🤞.
+
+## What the app can do
+
+- Detect hand landmarks in real time using the device camera.
+- Recognize 11 common hand shapes and gestures.
+- Render a live overlay with 21 tracked points per hand.
+- Display the current shape, confidence score, FPS, landmark count, and shape history.
+- Mirror the camera feed, toggle landmarks, and capture a local PNG frame.
+- Run as a browser app or a sandboxed Electron desktop app.
+- Fall back from GPU inference to CPU inference when needed.
+
+## Tech stack
+
+- **Frontend:** HTML, CSS, and modern browser JavaScript with a responsive custom visual design.
+- **Build tool:** Vite 6 with a relative base path for Vercel and GitHub Pages.
+- **Computer vision:** MediaPipe Tasks Vision `HandLandmarker` in `VIDEO` mode.
+- **Local runtime assets:** Bundled MediaPipe WASM files and `hand_landmarker.task` model.
+- **Desktop:** Electron 44 with context isolation, sandboxing, disabled Node integration, and controlled camera permissions.
+- **Packaging:** electron-builder for macOS DMG/ZIP and Windows NSIS/portable installers.
+- **Automation:** GitHub Actions workflows for GitHub Pages deployment and tagged desktop releases.
+
+## Project structure
+
+```text
+index.html              Static landing page
+landing.css             Landing page styles and animations
+landing.js              Demo fallback and release-link logic
+app.html                Live browser instrument
+app.js                  Camera, MediaPipe, gesture classification, and controls
+styles.css              Instrument UI styles
+electron/main.cjs       Electron window, protocol, and camera permissions
+public/models/          MediaPipe hand-landmarker model
+public/wasm/            MediaPipe WebAssembly runtime
+public/demo/            Landing-page demo recording
+```
 
 ## Run in the browser
 
@@ -61,4 +102,4 @@ Camera frames are processed on-device in the browser or desktop app. Gesture For
 
 ## Recording a demo
 
-The app intentionally ships without screenshot or video assets. To make a demo, run `npm run dev`, open the local URL, start the camera, and record the browser window with your OS screen recorder. The `CAPTURE` control downloads a single locally processed PNG (`gesture-forge-<timestamp>.png`) when a still frame is useful. No camera footage is uploaded or persisted by the app.
+The landing page uses `public/demo/gesture-forge-demo.mp4`. Keep the recording short and web-optimized. If the file is omitted, the landing page displays an animated preview fallback. The instrument's `CAPTURE` control downloads a single locally processed PNG (`gesture-forge-<timestamp>.png`).
