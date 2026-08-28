@@ -8,7 +8,7 @@ Visit the landing page: [gesture-forge-iota.vercel.app](https://gesture-forge-io
 
 The site includes a product overview, demo recording, browser launch link, and the latest Windows and macOS release links.
 
-Recognized gestures include open palm, fist, peace, point, thumbs up, ILY 🤟, middle finger 🖕, shaka 🤙, OK 👌, thumbs down 👎, and crossed fingers 🤞.
+Recognized gestures include open palm, fist, peace, point, thumbs up, ILY 🤟, shaka 🤙, OK 👌, thumbs down 👎, and crossed fingers 🤞.
 
 ## What the app can do
 
