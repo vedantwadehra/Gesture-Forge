@@ -34,7 +34,8 @@ function createWindow() {
   });
 
   const devUrl = process.env.ELECTRON_START_URL;
-  mainWindow.loadURL(devUrl || "app://./index.html");
+  // Desktop builds open the instrument directly; the static landing page remains the web entrypoint.
+  mainWindow.loadURL(devUrl || "app://./app.html");
 }
 
 app.whenReady().then(() => {
